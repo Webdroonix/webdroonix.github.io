@@ -1,0 +1,262 @@
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webdroonix — Krzysztof Rusnak</title>
+  <meta property="og:title" content="Webdroonix — Krzysztof Rusnak">
+  <meta property="og:description" content="Elektronika, informatyka, Home Assistant i strony z AI. Dołącz do społeczności!">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1646b8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Webdroonix — strona Krzysztofa Rusnaka. Elektronika, informatyka, inteligentne domy i Home Assistant, strony pisane z AI, Discord, Twitch i YouTube." />
+  <link rel="icon" href="assets/logo.png" />
+  <!-- <img src="assets/logo.png" alt="" width="32" height="32" /> -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="holidays.css">
+  <script>
+    // Motyw świąteczny włącza się sam w polskie święta, a po nich strona wraca do zwykłego wyglądu.
+    //   Boże Narodzenie: 1 grudnia – 6 stycznia (31 grudnia – 1 stycznia: Nowy Rok)
+    //   Wielkanoc: od Niedzieli Palmowej do Poniedziałku Wielkanocnego
+    //   Majówka / 3 Maja: 1–3 maja · Wszystkich Świętych: 1–2 listopada · Niepodległość: 10–11 listopada
+    // Podgląd: ?swieta, ?swieta=nowyrok, ?swieta=wielkanoc, ?swieta=majowka, ?swieta=niepodleglosc, ?swieta=zaduszki
+    (function () {
+      var d = new Date(), y = d.getFullYear(), md = (d.getMonth() + 1) * 100 + d.getDate();
+      function easter(y) {
+        var a = y % 19, b = Math.floor(y / 100), c = y % 100, e = b % 4,
+            f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3),
+            h = (19 * a + b - Math.floor(b / 4) - g + 15) % 30,
+            l = (32 + 2 * e + 2 * Math.floor(c / 4) - h - c % 4) % 7,
+            m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+        return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
+      }
+      var id = null, q = location.search.match(/[?&]swieta(?:=([\w-]*))?/);
+      if (q) {
+        id = { wielkanoc: 'easter', nowyrok: 'newyear', majowka: 'maj', '3maja': 'maj',
+               niepodleglosc: 'niepodleglosc', '11listopada': 'niepodleglosc',
+               zaduszki: 'zaduszki', wszystkichswietych: 'zaduszki' }[(q[1] || '').toLowerCase()] || 'xmas';
+      } else {
+        var diff = Math.round((new Date(y, d.getMonth(), d.getDate()) - easter(y)) / 864e5);
+        if (md >= 1231 || md <= 101) id = 'newyear';
+        else if (md >= 1201 || md <= 106) id = 'xmas';
+        else if (diff >= -7 && diff <= 1) id = 'easter';
+        else if (md >= 501 && md <= 503) id = 'maj';
+        else if (md >= 1101 && md <= 1102) id = 'zaduszki';
+        else if (md >= 1110 && md <= 1111) id = 'niepodleglosc';
+      }
+      if (!id) return;
+      var theme = { newyear: 'xmas', maj: 'flag', niepodleglosc: 'flag' }[id] || id;
+      document.documentElement.classList.add('holiday', theme);
+      document.documentElement.dataset.holiday = id;
+    })();
+  </script>
+</head>
+<body>
+  <div class="h-banner h-only" role="note"><span data-h="banner"></span> <span class="mono">— Webdroonix</span></div>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#top" class="brand">
+      <img src="assets/logo.png" alt="" width="40" height="40" />
+      <span>Webdroonix</span>
+    </a>
+    <nav>
+      <a href="#o-mnie">O mnie</a>
+      <a href="#webdroonix">Webdroonix</a>
+      <a href="#projekty">Projekty</a>
+      <a href="#kanaly">Kanały</a>
+    </nav>
+    <div class="h-lights" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="tag mono"><span class="no-holiday">&gt; hello_world.exe</span><span class="h-only" data-h="tag"></span></p>
+        <h1>Cześć, jestem <span class="accent">Krzysztof</span>.</h1>
+        <p class="lead">
+          Grzebię w elektronice, ogarniam informatyczne rzeczy, buduję inteligentne
+          domy na Home Assistancie i tworzę strony internetowe z pomocą AI. <strong>Webdroonix</strong> to moje miejsce w sieci —
+          tu znajdziesz mój Discord, projekty, Twitcha i YouTube.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#kanaly">Dołącz do społeczności</a>
+          <a class="btn btn-ghost" href="#o-mnie">Poznaj mnie</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <div class="window">
+          <svg class="h-deco only-xmas" viewBox="0 0 120 100" aria-hidden="true">
+            <path d="M14 78 C 30 30, 70 6, 104 22 C 92 34, 86 52, 92 76 Z" fill="#c8202f"/>
+            <path d="M30 70 C 46 38, 72 22, 98 26" stroke="#9e1622" stroke-width="4" fill="none" opacity=".5"/>
+            <rect x="6" y="70" width="96" height="22" rx="11" fill="#fff" stroke="#e3e3e3" stroke-width="2"/>
+            <circle cx="104" cy="22" r="12" fill="#fff" stroke="#e3e3e3" stroke-width="2"/>
+          </svg>
+          <svg class="h-deco only-easter" viewBox="0 0 110 90" aria-hidden="true">
+            <ellipse cx="34" cy="46" rx="15" ry="42" transform="rotate(-14 34 46)" fill="#f4f1ea" stroke="#d9d2c4" stroke-width="2"/>
+            <ellipse cx="34" cy="50" rx="7" ry="30" transform="rotate(-14 34 50)" fill="#f7b3c9"/>
+            <ellipse cx="76" cy="46" rx="15" ry="42" transform="rotate(12 76 46)" fill="#f4f1ea" stroke="#d9d2c4" stroke-width="2"/>
+            <ellipse cx="76" cy="50" rx="7" ry="30" transform="rotate(12 76 50)" fill="#f7b3c9"/>
+          </svg>
+          <svg class="h-deco only-flag" viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="12" y="6" width="5" height="92" rx="2.5" fill="#8a6a45"/>
+            <circle cx="14.5" cy="6" r="5" fill="#d9a521"/>
+            <g class="h-flag-cloth">
+              <path d="M17 12 C 40 6, 62 18, 92 12 L 92 36 C 62 42, 40 30, 17 36 Z" fill="#fff" stroke="#ddd" stroke-width="1.5"/>
+              <path d="M17 36 C 40 30, 62 42, 92 36 L 92 60 C 62 66, 40 54, 17 60 Z" fill="#dc143c"/>
+            </g>
+          </svg>
+          <svg class="h-deco only-zaduszki" viewBox="0 0 70 110" aria-hidden="true">
+            <path class="h-flame" d="M35 8 C 44 22, 46 32, 35 42 C 24 32, 26 22, 35 8 Z" fill="#ffb547"/>
+            <path class="h-flame" d="M35 20 C 40 28, 40 34, 35 40 C 30 34, 30 28, 35 20 Z" fill="#fff1c1"/>
+            <rect x="33.5" y="38" width="3" height="8" fill="#333"/>
+            <path d="M12 46 H 58 L 54 104 H 16 Z" fill="#b3202e"/>
+            <path d="M12 46 H 58 L 57 58 H 13 Z" fill="#d6aa3a"/>
+            <rect x="10" y="100" width="50" height="8" rx="3" fill="#8a1621"/>
+          </svg>
+          <div class="window-bar">
+            <span class="dot"></span><span class="dot"></span>
+            <span class="mono"><span class="no-holiday">krzysztof.png</span><span class="h-only" data-h="file"></span></span>
+            <span class="close">×</span>
+          </div>
+          <img src="assets/krzysztof.png" alt="Krzysztof Rusnak" width="288" height="288" />
+        </div>
+      </div>
+    </section>
+
+    <!-- O MNIE -->
+    <section id="o-mnie" class="section">
+      <h2><span class="num mono">01</span> O mnie</h2>
+      <div class="about">
+        <p>
+          Nazywam się <strong>Krzysztof Rusnak</strong>. Od zawsze ciekawi mnie, jak
+          działają rzeczy — dlatego rozkręcam sprzęt, lutuję, testuję i sprawdzam, co
+          da się z niego wycisnąć. Komputery, sieci, systemy i wszystko, co
+          „informatyczne”, to mój naturalny teren.
+        </p>
+        <p>
+          Uwielbiam też <strong>inteligentne domy</strong> i zajmuję się nimi na co
+          dzień — automatyzuję oświetlenie, ogrzewanie, czujniki i wszystko, co da
+          się podłączyć. Moim ulubionym narzędziem jest <strong>Home Assistant</strong>:
+          to w nim spinam urządzenia różnych marek w jeden system, piszę automatyzacje
+          i buduję czytelne panele sterowania.
+        </p>
+        <p>
+          Ostatnio najwięcej frajdy daje mi tworzenie stron internetowych z AI —
+          łączę własne pomysły z możliwościami sztucznej inteligencji i sprawdzam,
+          jak szybko da się zamienić pomysł w działający projekt.
+        </p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="icon" aria-hidden="true">⚡</div>
+          <h3>Elektronika</h3>
+          <p>Grzebanie w sprzęcie, lutowanie, naprawy i eksperymenty z układami.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🖥️</div>
+          <h3>Informatyka</h3>
+          <p>Komputery, systemy, konfiguracja i rozwiązywanie technicznych problemów.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🏠</div>
+          <h3>Inteligentne domy</h3>
+          <p>Home Assistant, automatyzacje, czujniki i sterowanie domem z jednego miejsca.</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">🤖</div>
+          <h3>Strony z AI</h3>
+          <p>Projektowanie i pisanie stron internetowych z pomocą sztucznej inteligencji.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- WEBDROONIX -->
+    <section id="webdroonix" class="section">
+      <h2><span class="num mono">02</span> Czym jest Webdroonix?</h2>
+      <div class="split">
+        <img class="logo-big" src="assets/logo.png" alt="Logo Webdroonix" width="305" height="305" />
+        <div>
+          <p>
+            <strong>Webdroonix</strong> to moja marka i centrum wszystkiego, co robię w
+            sieci. Ta strona ma jeden cel: pokazać, kim jestem, i zaprosić Cię do
+            mojej społeczności.
+          </p>
+          <ul class="checklist">
+            <li>Serwer <strong>Discord</strong> — miejsce do rozmów, pomocy i wspólnych projektów</li>
+            <li><strong>Projekty</strong> rozwijane razem ze społecznością na Discordzie</li>
+            <li><strong>Twitch</strong> — transmisje na żywo</li>
+            <li><strong>YouTube</strong> — filmy i materiały do obejrzenia w dowolnym momencie</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJEKTY -->
+    <section id="projekty" class="section">
+      <h2><span class="num mono">03</span> Projekty na Discordzie</h2>
+      <p class="section-lead">
+        Na serwerze powstają projekty, w których każdy może wziąć udział — od
+        pomysłu, przez testy, aż po gotowy efekt.
+      </p>
+      <div class="cards">
+        <article class="card">
+          <p class="mono label">#strony-ai</p>
+          <h3>Strony z AI</h3>
+          <p>Wspólne budowanie stron internetowych z wykorzystaniem sztucznej inteligencji.</p>
+        </article>
+        <article class="card">
+          <p class="mono label">#elektronika</p>
+          <h3>Warsztat elektroniki</h3>
+          <p>Projekty sprzętowe, naprawy i dzielenie się wiedzą o układach.</p>
+        </article>
+        <article class="card">
+          <p class="mono label">#pomoc-it</p>
+          <h3>Pomoc IT</h3>
+          <p>Masz problem z komputerem? Wrzuć go na kanał — razem coś wymyślimy.</p>
+        </article>
+        <article class="card">
+          <p class="mono label">#smart-home</p>
+          <h3>Home Assistant</h3>
+          <p>Automatyzacje, integracje i pomysły na inteligentny dom — dzielimy się konfiguracjami.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- KANAŁY -->
+    <section id="kanaly" class="section">
+      <h2><span class="num mono">04</span> Znajdziesz mnie tutaj</h2>
+      <div class="socials">
+        <a class="social discord" href="https://discord.gg/4ZH9V2vmgX" target="_blank" rel="noopener">
+          <span class="mono">discord</span>
+          <strong>Dołącz do serwera</strong>
+          <span class="arrow">→</span>
+        </a>
+        <a class="social twitch" href="https://www.twitch.tv/krzychuytn" target="_blank" rel="noopener">
+          <span class="mono">twitch</span>
+          <strong>Oglądaj na żywo</strong>
+          <span class="arrow">→</span>
+        </a>
+        <a class="social youtube" href="https://www.youtube.com/@krzychuInformatykV2" target="_blank" rel="noopener">
+          <span class="mono">youtube</span>
+          <strong>Subskrybuj kanał</strong>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.png" alt="" width="32" height="32" />
+    <p>© <span id="year">2026</span> Webdroonix · Krzysztof Rusnak<span class="h-only" data-h="footer"></span></p>
+  </footer>
+
+  <script src="holidays.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
