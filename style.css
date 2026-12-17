@@ -230,3 +230,15 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.05; letter-spacing: -
 .cmd code { flex: 1; overflow-x: auto; white-space: nowrap; color: #c4b5fd; scrollbar-width: none; }
 .cmd button { font: 600 0.78rem var(--font); color: #fff; background: var(--grad); border: 0; border-radius: 8px; padding: 0.4rem 0.75rem; cursor: pointer; }
 @media (max-width: 900px) { .orbita { grid-template-columns: 1fr; } }
+
+/* Niezbędnik – wyróżniona karta */
+.nz-card { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0; border-radius: 28px; overflow: hidden; text-decoration: none; color: inherit;
+  background: linear-gradient(135deg, rgba(139,92,246,.18), rgba(34,211,238,.08)); border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 30px 80px -30px rgba(139,92,246,.55); transition: transform .3s ease, box-shadow .3s ease; }
+.nz-card:hover { transform: translateY(-4px); box-shadow: 0 40px 100px -30px rgba(34,211,238,.5); }
+.nz-card img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; min-height: 280px; }
+.nz-body { padding: 36px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.nz-body h3 { font-size: 1.7rem; margin: 0; }
+.nz-body p { margin: 0; color: var(--muted, #a6a8c8); line-height: 1.6; }
+.nz-body .btn { align-self: flex-start; margin-top: 6px; }
+@media (max-width: 900px) { .nz-card { grid-template-columns: 1fr; } .nz-card img { min-height: 0; aspect-ratio: 16/9; } .nz-body { padding: 24px; } }
