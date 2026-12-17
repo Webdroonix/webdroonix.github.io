@@ -312,3 +312,9 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.05; letter-spacing: -
 .ww-term input { flex: 1; background: transparent; border: 0; outline: 0; color: #fff; font: inherit; font-size: 16px; }
 @media (max-width: 640px) { .ww-sekrety { bottom: 12px; right: 12px; } .ww-kulig { font-size: 1.9rem; } }
 .ww-zima .nz-card { position: relative; }
+
+/* ================= przełącznik języka ================= */
+.ww-jezyk { margin-left: 0.5rem; cursor: pointer; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.06em; color: var(--ink); padding: 0.45rem 0.75rem;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--glass); transition: border-color .2s, background .2s; }
+.ww-jezyk:hover { border-color: rgba(139, 92, 246, 0.6); background: rgba(139, 92, 246, 0.15); }
+@media (max-width: 900px) { .ww-jezyk { margin-left: auto; } .ww-jezyk + .nav-cta { margin-left: 0.5rem; } }

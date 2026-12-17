@@ -193,8 +193,8 @@
     if (kon.join() === KONAMI.join()) { kon = []; warp(); return; }
     if (k.length !== 1) return;
     bufor = (bufor + k).slice(-12);
-    if (/miko(l|ł)aj$/.test(bufor)) { bufor = ''; kulig(); }
-    else if (/(snieg|śnieg)$/.test(bufor)) { bufor = ''; sniezyca(); }
+    if (/(miko(l|ł)aj|santa)$/.test(bufor)) { bufor = ''; kulig(); }
+    else if (/(snieg|śnieg|snow)$/.test(bufor)) { bufor = ''; sniezyca(); }
   });
 
   // fajerwerki (przy komplecie i przy zdjęciu)
