@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="pl">
 <head>
   <meta charset="UTF-8" />
@@ -6,12 +7,14 @@
   <meta property="og:title" content="Webdroonix — Krzysztof Rusnak">
   <meta property="og:description" content="Elektronika, informatyka, Home Assistant i strony z AI. Dołącz do społeczności!">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#1646b8" media="(prefers-color-scheme: light)">
+  <meta property="og:image" content="assets/logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#6d28d9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Webdroonix — strona Krzysztofa Rusnaka. Elektronika, informatyka, inteligentne domy i Home Assistant, strony pisane z AI, Discord, Twitch i YouTube." />
-  <link rel="icon" href="assets/logo.png" />
-  <!-- <img src="assets/logo.png" alt="" width="32" height="32" /> -->
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -60,13 +63,14 @@
 
   <header class="nav">
     <a href="#top" class="brand">
-      <img src="assets/logo.png" alt="" width="40" height="40" />
+      <img src="assets/logo.svg" alt="" width="40" height="40" />
       <span>Webdroonix</span>
     </a>
     <nav>
       <a href="#o-mnie">O mnie</a>
       <a href="#webdroonix">Webdroonix</a>
       <a href="#projekty">Projekty</a>
+      <a href="#github">GitHub</a>
       <a href="#kanaly">Kanały</a>
     </nav>
     <div class="h-lights" aria-hidden="true"></div>
@@ -123,7 +127,8 @@
             <span class="mono"><span class="no-holiday">krzysztof.png</span><span class="h-only" data-h="file"></span></span>
             <span class="close">×</span>
           </div>
-          <img src="assets/krzysztof.png" alt="Krzysztof Rusnak" width="288" height="288" />
+          <img class="photo" src="assets/krzysztof.png" alt="Krzysztof Rusnak" width="288" height="288"
+               onerror="this.onerror=null;this.src='assets/logo.svg';this.classList.add('is-logo')" />
         </div>
       </div>
     </section>
@@ -180,7 +185,7 @@
     <section id="webdroonix" class="section">
       <h2><span class="num mono">02</span> Czym jest Webdroonix?</h2>
       <div class="split">
-        <img class="logo-big" src="assets/logo.png" alt="Logo Webdroonix" width="305" height="305" />
+        <img class="logo-big" src="assets/logo.svg" alt="Logo Webdroonix" width="305" height="305" />
         <div>
           <p>
             <strong>Webdroonix</strong> to moja marka i centrum wszystkiego, co robię w
@@ -192,6 +197,7 @@
             <li><strong>Projekty</strong> rozwijane razem ze społecznością na Discordzie</li>
             <li><strong>Twitch</strong> — transmisje na żywo</li>
             <li><strong>YouTube</strong> — filmy i materiały do obejrzenia w dowolnym momencie</li>
+            <li><strong>GitHub</strong> — darmowe dodatki do Home Assistanta i aplikacje, które każdy może zainstalować</li>
           </ul>
         </div>
       </div>
@@ -228,9 +234,27 @@
       </div>
     </section>
 
+
+    <!-- GITHUB -->
+    <section id="github" class="section">
+      <h2><span class="num mono">04</span> Moje projekty na GitHubie</h2>
+      <p class="section-lead">
+        Integracje, karty i motywy do Home Assistanta oraz aplikacje — wszystko za darmo,
+        z kodem na GitHubie. Lista uzupełnia się sama, gdy dodaję nowy projekt.
+      </p>
+      <div class="gh-filters" role="tablist" aria-label="Rodzaj projektu"></div>
+      <div class="cards gh-list" aria-live="polite">
+        <p class="gh-empty mono">Ładuję projekty…</p>
+      </div>
+      <p class="gh-more">
+        <a class="btn btn-ghost" href="https://webdroonix.github.io/ha-niezbednik/" target="_blank" rel="noopener">Niezbędnik Home Assistanta →</a>
+        <a class="btn btn-ghost" href="https://github.com/Webdroonix" target="_blank" rel="noopener">Wszystko na GitHubie →</a>
+      </p>
+    </section>
+
     <!-- KANAŁY -->
     <section id="kanaly" class="section">
-      <h2><span class="num mono">04</span> Znajdziesz mnie tutaj</h2>
+      <h2><span class="num mono">05</span> Znajdziesz mnie tutaj</h2>
       <div class="socials">
         <a class="social discord" href="https://discord.gg/4ZH9V2vmgX" target="_blank" rel="noopener">
           <span class="mono">discord</span>
@@ -247,16 +271,22 @@
           <strong>Subskrybuj kanał</strong>
           <span class="arrow">→</span>
         </a>
+        <a class="social github" href="https://github.com/Webdroonix" target="_blank" rel="noopener">
+          <span class="mono">github</span>
+          <strong>Zobacz kod</strong>
+          <span class="arrow">→</span>
+        </a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <img src="assets/logo.png" alt="" width="32" height="32" />
+    <img src="assets/logo.svg" alt="" width="32" height="32" />
     <p>© <span id="year">2026</span> Webdroonix · Krzysztof Rusnak<span class="h-only" data-h="footer"></span></p>
   </footer>
 
   <script src="holidays.js"></script>
+  <script src="projekty.js"></script>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
