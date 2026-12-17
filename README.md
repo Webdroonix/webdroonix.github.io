@@ -1,10 +1,10 @@
 # Webdroonix — strona Krzysztofa Rusnaka
 
-Strona osobista: elektronika, informatyka, Home Assistant, strony z AI oraz linki do Discorda, Twitcha, YouTube i GitHuba.
+https://webdroonix.github.io/ — kosmiczny motyw w kolorach logo (planeta Webdroonix).
 
-- **Sama się dopasowuje:** jasny/ciemny tryb według systemu, działa na telefonie.
-- **Motywy świąteczne włączają się same:** Boże Narodzenie, Nowy Rok, Wielkanoc, majówka, Wszystkich Świętych, 11 listopada. Podgląd: `?swieta`, `?swieta=wielkanoc`, `?swieta=nowyrok`…
-- **Projekty z GitHuba** wczytują się same z listy [Niezbędnika](https://webdroonix.github.io/ha-niezbednik/).
+**Same się aktualizują:**
+- **Projekty z GitHuba:** lista z [Niezbędnika](https://webdroonix.github.io/ha-niezbednik/) (`projects.json`) z filtrami.
+- **Wersja aplikacji Orbita:** z `orbita-wydania/latest.json`.
+- **Motywy świąteczne:** Boże Narodzenie, Nowy Rok, Wielkanoc, majówka, Zaduszki, 11 listopada (baner, śnieg/konfetti, czapka Mikołaja). Podgląd: `?swieta`, `?swieta=nowyrok`, `?swieta=wielkanoc`, `?swieta=majowka`, `?swieta=niepodleglosc`, `?swieta=zaduszki`, a bez świąt: `?swieta=brak`.
 
-Zdjęcie: `assets/krzysztof.png` (kwadrat). Bez niego w ramce pokazuje się logo.
-Bez kroku budowania — zwykłe pliki HTML/CSS/JS na GitHub Pages.
+Pliki: `index.html`, `style.css`, `app.js`, `assets/` (logo, zdjęcie). Bez kroku budowania.
