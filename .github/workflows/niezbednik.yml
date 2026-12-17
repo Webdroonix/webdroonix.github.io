@@ -1,0 +1,22 @@
+# Strona główna = świeża kopia Niezbędnika (sprawdza co 30 min; ręcznie: Run workflow)
+name: Niezbędnik na stronie głównej
+on:
+  schedule: [{ cron: "*/30 * * * *" }]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [narzedzia/niezbednik.py, .github/workflows/niezbednik.yml]
+permissions:
+  contents: write
+concurrency: { group: niezbednik, cancel-in-progress: false }
+jobs:
+  kopia:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 narzedzia/niezbednik.py index.html
+      - name: Zapisz, jeśli coś się zmieniło
+        run: |
+          git diff --quiet && { echo "bez zmian"; exit 0; }
+          git config user.name "Webdroonix CI" && git config user.email "ci@webdroonix.invalid"
+          git commit -qam "Niezbędnik na stronie głównej" && git push -q

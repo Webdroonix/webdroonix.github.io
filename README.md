@@ -1,6 +1,6 @@
 # Webdroonix — strona Krzysztofa Rusnaka
 
-`https://webdroonix.github.io/` pokazuje od razu (pod czystym adresem) [Niezbędnika](https://webdroonix.github.io/ha-niezbednik/). Strona o mnie: https://webdroonix.github.io/o-mnie/ — kosmiczny motyw w kolorach logo (planeta Webdroonix).
+`https://webdroonix.github.io/` to kopia [Niezbędnika](https://webdroonix.github.io/ha-niezbednik/) pod czystym adresem (odświeżana co 30 min przez `.github/workflows/niezbednik.yml`) [Niezbędnika](https://webdroonix.github.io/ha-niezbednik/). Strona o mnie: https://webdroonix.github.io/o-mnie/ — kosmiczny motyw w kolorach logo (planeta Webdroonix).
 
 **Same się aktualizują:**
 - **Projekty z GitHuba:** lista z [Niezbędnika](https://webdroonix.github.io/ha-niezbednik/) (`projects.json`) z filtrami.
