@@ -56,7 +56,7 @@
   });
 
   /* ---------- zmieniające się hasło ---------- */
-  var words = ['inteligentne domy', 'dodatki do Home Assistanta', 'układy elektroniczne', 'strony z AI', 'aplikacje', 'boty na Discorda'];
+  var words = ['inteligentne domy', 'dodatki do Home Assistanta', 'strony z AI', 'aplikacje', 'boty na Discorda', 'serwery w domu'];
   var rb = $('.rotator b'), wi = 0;
   if (rb && !reduce) setInterval(function () {
     rb.classList.add('out');
@@ -110,6 +110,15 @@
       render(items, '');
     })
     .catch(function () { box.textContent = ''; box.appendChild(el('p', 'muted mono', 'Nie udało się wczytać listy — zajrzyj na GitHuba.')); });
+
+  /* ---------- wiek: rośnie sam w urodziny (16 maja) ---------- */
+  (function () {
+    var n = new Date(), lat = n.getFullYear() - 2009 - ((n.getMonth() < 4 || (n.getMonth() === 4 && n.getDate() < 16)) ? 1 : 0);
+    var j = lat % 10, d = lat % 100, slowo = (j >= 2 && j <= 4 && (d < 12 || d > 14)) ? 'lata' : 'lat';
+    var w = $('#wiek'); if (!w) return;
+    w.textContent = lat + ' ' + slowo;
+    if (n.getMonth() === 4 && n.getDate() === 16) { w.textContent += ' – i właśnie dziś mam urodziny 🎂'; w.title = 'Sto lat!'; }
+  })();
 
   /* ---------- święta (włączane automatycznie w <head>) ---------- */
   var id = document.documentElement.dataset.holiday;
