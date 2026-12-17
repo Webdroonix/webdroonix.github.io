@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webdroonix — Krzysztof Rusnak</title>
+  <meta name="description" content="Webdroonix — Krzysztof Rusnak. Home Assistant, elektronika, informatyka i strony z AI. Darmowe projekty na GitHubie, Discord, Twitch i YouTube." />
+  <meta property="og:title" content="Webdroonix — Krzysztof Rusnak" />
+  <meta property="og:description" content="Home Assistant, elektronika, informatyka i strony z AI. Dołącz do społeczności!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://webdroonix.github.io/o-mnie/assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#07071a" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    // Święta włączają się same (podgląd: ?swieta, ?swieta=nowyrok|wielkanoc|majowka|niepodleglosc|zaduszki)
+    (function () {
+      var d = new Date(), y = d.getFullYear(), md = (d.getMonth() + 1) * 100 + d.getDate();
+      function easter(y) {
+        var a = y % 19, b = Math.floor(y / 100), c = y % 100, e = b % 4, f = Math.floor((b + 8) / 25),
+            g = Math.floor((b - f + 1) / 3), h = (19 * a + b - Math.floor(b / 4) - g + 15) % 30,
+            l = (32 + 2 * e + 2 * Math.floor(c / 4) - h - c % 4) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451),
+            n = h + l - 7 * m + 114;
+        return new Date(y, Math.floor(n / 31) - 1, n % 31 + 1);
+      }
+      var id = null, q = location.search.match(/[?&]swieta(?:=([\w-]*))?/);
+      if (q) {
+        id = { wielkanoc: 'easter', nowyrok: 'newyear', majowka: 'maj', niepodleglosc: 'niepodleglosc',
+               zaduszki: 'zaduszki', brak: 'none' }[(q[1] || '').toLowerCase()] || 'xmas';
+      } else {
+        var diff = Math.round((new Date(y, d.getMonth(), d.getDate()) - easter(y)) / 864e5);
+        if (md >= 1231 || md <= 101) id = 'newyear';
+        else if (md >= 1201 || md <= 106) id = 'xmas';
+        else if (diff >= -7 && diff <= 1) id = 'easter';
+        else if (md >= 501 && md <= 503) id = 'maj';
+        else if (md >= 1101 && md <= 1102) id = 'zaduszki';
+        else if (md >= 1110 && md <= 1111) id = 'niepodleglosc';
+      }
+      if (id && id !== 'none') document.documentElement.dataset.holiday = id;
+    })();
+  </script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="banner" hidden><span data-h="banner"></span></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Webdroonix – na górę">
+      <img src="assets/logo.svg" alt="" width="34" height="34" />
+      <span>Webdroonix</span>
+    </a>
+    <nav aria-label="Sekcje">
+      <a href="#niezbednik">Niezbędnik</a>
+      <a href="#o-mnie">O mnie</a>
+      <a href="#orbita">Orbita</a>
+      <a href="#projekty">Projekty</a>
+      <a href="#spolecznosc">Społeczność</a>
+      <a href="#kanaly">Kanały</a>
+    </nav>
+    <a class="nav-cta" href="https://discord.gg/4ZH9V2vmgX" target="_blank" rel="noopener">Discord</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow mono"><span class="pulse"></span><span data-h="tag">online · Syców, Polska</span></p>
+        <h1>Cześć, jestem<br /><span class="grad">Krzysztof</span><span class="dot">.</span></h1>
+        <p class="lead">
+          Buduję <span class="rotator" aria-live="polite"><b>inteligentne domy</b></span><br class="br-sm" />
+          i dzielę się wszystkim za darmo.
+        </p>
+        <p class="sub">
+          Grzebię w elektronice, ogarniam informatykę, piszę dodatki do Home Assistanta
+          i tworzę strony z pomocą AI. <strong>Webdroonix</strong> to moje miejsce w sieci.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://webdroonix.github.io/ha-niezbednik/">Niezbędnik Home Assistanta →</a>
+          <a class="btn btn-glass" href="#projekty">Zobacz projekty</a>
+        </div>
+        <dl class="stats">
+          <div><dt data-count="projects">10</dt><dd>projektów open source</dd></div>
+          <div><dt>100%</dt><dd>za darmo</dd></div>
+          <div><dt>24/7</dt><dd>dom na Home Assistancie</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-art reveal" aria-hidden="false">
+        <div class="orbit-wrap">
+          <div class="ring ring-1"></div>
+          <div class="ring ring-2"></div>
+          <div class="ring ring-3"><span class="moon"></span></div>
+          <div class="avatar">
+            <img id="photo" src="assets/krzysztof.jpg" alt="Krzysztof Rusnak" width="900" height="900"
+                 onerror="this.onerror=null;this.src='assets/logo.svg'" />
+          </div>
+          <span class="chip c1">🏠 Home Assistant</span>
+          <span class="chip c2">⚡ Elektronika</span>
+          <span class="chip c3">🤖 AI</span>
+          <span class="chip c4">🎮 Twitch</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>Home Assistant</span><span>Zigbee</span><span>ESPHome</span><span>Proxmox</span><span>Lutowanie</span>
+        <span>Automatyzacje</span><span>Flutter</span><span>Python</span><span>JavaScript</span><span>Linux</span>
+        <span>Strony z AI</span><span>Discord boty</span><span>Streamy</span>
+        <span>Home Assistant</span><span>Zigbee</span><span>ESPHome</span><span>Proxmox</span><span>Lutowanie</span>
+        <span>Automatyzacje</span><span>Flutter</span><span>Python</span><span>JavaScript</span><span>Linux</span>
+        <span>Strony z AI</span><span>Discord boty</span><span>Streamy</span>
+      </div>
+    </div>
+
+    <!-- O MNIE -->
+    <section id="niezbednik" class="section">
+      <header class="sec-head reveal">
+        <p class="kicker mono">01 / niezbędnik</p>
+        <h2>Zacznij tutaj: <span class="grad">Niezbędnik Home Assistanta.</span></h2>
+        <p class="sec-lead">Mój darmowy poradnik po polsku — od pierwszej instalacji do domu, który sam o siebie dba.</p>
+      </header>
+      <a class="nz-card reveal" href="https://webdroonix.github.io/ha-niezbednik/">
+        <img src="assets/niezbednik.jpg" alt="Strona Niezbędnik Home Assistanta" width="1280" height="657" loading="lazy" />
+        <div class="nz-body">
+          <p class="tags mono"><span>poradnik</span><span>po polsku</span><span>za darmo</span></p>
+          <h3>Niezbędnik Home Assistanta</h3>
+          <p>Dziewięć rozdziałów, instalacja krok po kroku, gotowe automatyzacje do skopiowania, polskie integracje i wszystkie moje dodatki w jednym miejscu.</p>
+          <span class="btn btn-primary">Otwórz Niezbędnik →</span>
+        </div>
+      </a>
+    </section>
+
+    <section id="o-mnie" class="section">
+      <header class="sec-head reveal">
+        <p class="kicker mono">02 / o mnie</p>
+        <h2>Lubię wiedzieć, <span class="grad">jak to działa.</span></h2>
+      </header>
+      <div class="bento">
+        <article class="tile tile-big reveal">
+          <p>
+            Nazywam się <strong>Krzysztof Rusnak</strong>. Od zawsze rozkręcam sprzęt, lutuję
+            i sprawdzam, co da się z niego wycisnąć. Komputery, sieci i systemy to mój naturalny teren.
+          </p>
+          <p>
+            Na co dzień automatyzuję dom w <strong>Home Assistancie</strong> — światła, ogrzewanie,
+            pralkę, robota sprzątającego i komunikaty na głośnikach. To, co zbuduję u siebie,
+            wrzucam na GitHuba, żeby każdy mógł z tego skorzystać.
+          </p>
+          <p>
+            Najwięcej frajdy daje mi zamienianie pomysłów w działające projekty z pomocą AI —
+            od strony internetowej po aplikację na telefon.
+          </p>
+        </article>
+        <article class="tile reveal"><span class="ico">⚡</span><h3>Elektronika</h3><p>Lutowanie, naprawy i eksperymenty z układami.</p></article>
+        <article class="tile reveal"><span class="ico">🖥️</span><h3>Informatyka</h3><p>Serwery, Proxmox, Linux, sieci i rozwiązywanie problemów.</p></article>
+        <article class="tile reveal"><span class="ico">🏠</span><h3>Inteligentny dom</h3><p>Home Assistant, Zigbee, czujniki i automatyzacje, które naprawdę pomagają.</p></article>
+        <article class="tile reveal"><span class="ico">🤖</span><h3>Strony i aplikacje z AI</h3><p>Od pomysłu do gotowego projektu w jeden wieczór.</p></article>
+      </div>
+    </section>
+
+    <!-- ORBITA -->
+    <section id="orbita" class="section">
+      <header class="sec-head reveal">
+        <p class="kicker mono">03 / orbita</p>
+        <h2>Orbita — <span class="grad">cały dom w jednej aplikacji.</span></h2>
+        <p class="sec-lead">Moja własna aplikacja i motyw dla Linuxa. Wszystko w kolorach tej planety.</p>
+      </header>
+      <div class="orbita">
+        <article class="feature reveal">
+          <div class="shots">
+            <img class="shot-pc" src="https://webdroonix.github.io/orbita-wydania/zrzuty/komputer-1-start.png" alt="Orbita na komputerze" loading="lazy" />
+            <img class="shot-phone" src="https://webdroonix.github.io/orbita-wydania/zrzuty/telefon-1-start.png" alt="Orbita na telefonie" loading="lazy" />
+          </div>
+          <div class="feature-body">
+            <p class="tags mono"><span>Windows</span><span>Android</span><span>iPhone</span><span>Linux</span><span class="ver" data-orbita-ver>wersja 1.0</span></p>
+            <h3>Aplikacja Orbita</h3>
+            <p>Home Assistant, Stream Deck do OBS, asystentka Zofia, zdalny pulpit i wysyłanie plików między komputerami — w jednym miejscu, z powiadomieniami i świątecznym wyglądem.</p>
+            <div class="row">
+              <a class="btn btn-primary" href="https://webdroonix.github.io/orbita-wydania/" target="_blank" rel="noopener">Pobierz Orbitę →</a>
+              <a class="btn btn-glass" href="https://github.com/Webdroonix/orbita-kod" target="_blank" rel="noopener">Kod</a>
+            </div>
+          </div>
+        </article>
+        <article class="feature reveal">
+          <div class="shots">
+            <img class="shot-wide" src="https://webdroonix.github.io/orbita-motyw/podglad/podglad-orbita.jpg" alt="Motyw Orbita w GNOME" loading="lazy" />
+            <img class="shot-mini" src="https://webdroonix.github.io/orbita-motyw/podglad/start-animacja.jpg" alt="Ekran startu systemu Orbita" loading="lazy" />
+          </div>
+          <div class="feature-body">
+            <p class="tags mono"><span>GNOME</span><span>Arch</span><span>Fedora</span><span>Ubuntu</span></p>
+            <h3>Motyw Orbita dla Linuxa</h3>
+            <p>Pulpit, ekran logowania, animacja startu systemu z planetą i księżycem na orbicie, menu GRUB, ikony i kursory. Sam przełącza się na święta.</p>
+            <div class="cmd mono"><code>curl -fsSL https://webdroonix.github.io/orbita-motyw/instaluj.sh | bash</code><button type="button" data-copy>Kopiuj</button></div>
+            <div class="row">
+              <a class="btn btn-glass" href="https://webdroonix.github.io/orbita-motyw/" target="_blank" rel="noopener">Zobacz motyw →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJEKTY -->
+    <section id="projekty" class="section">
+      <header class="sec-head reveal">
+        <p class="kicker mono">04 / projekty</p>
+        <h2>Darmowe projekty <span class="grad">na GitHubie.</span></h2>
+        <p class="sec-lead">Integracje, karty i motywy do Home Assistanta oraz aplikacje. Lista uzupełnia się sama, gdy dodaję coś nowego.</p>
+      </header>
+      <div class="filters reveal" role="tablist" aria-label="Rodzaj projektu"></div>
+      <div class="projects" aria-live="polite"><p class="muted mono">Ładuję projekty…</p></div>
+      <div class="more reveal">
+        <a class="btn btn-glass" href="https://webdroonix.github.io/ha-niezbednik/" target="_blank" rel="noopener">Niezbędnik Home Assistanta →</a>
+        <a class="btn btn-glass" href="https://github.com/Webdroonix" target="_blank" rel="noopener">Profil na GitHubie →</a>
+      </div>
+    </section>
+
+    <!-- SPOŁECZNOŚĆ -->
+    <section id="spolecznosc" class="section">
+      <div class="discord-card reveal">
+        <div>
+          <p class="kicker mono">05 / społeczność</p>
+          <h2>Wpadnij na <span class="grad-light">Discorda.</span></h2>
+          <p>Rozmowy, pomoc i wspólne projekty — od pomysłu, przez testy, po gotowy efekt. Każdy może dołączyć.</p>
+          <a class="btn btn-white" href="https://discord.gg/4ZH9V2vmgX" target="_blank" rel="noopener">Dołącz do serwera →</a>
+        </div>
+        <ul class="channels mono">
+          <li><b>#strony-ai</b><span>wspólne budowanie stron z AI</span></li>
+          <li><b>#smart-home</b><span>automatyzacje i konfiguracje HA</span></li>
+          <li><b>#elektronika</b><span>projekty sprzętowe i naprawy</span></li>
+          <li><b>#pomoc-it</b><span>problem z komputerem? razem coś wymyślimy</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- KANAŁY -->
+    <section id="kanaly" class="section">
+      <header class="sec-head reveal">
+        <p class="kicker mono">06 / kanały</p>
+        <h2>Znajdziesz mnie <span class="grad">tutaj.</span></h2>
+      </header>
+      <div class="socials">
+        <a class="social reveal" style="--c:#5865f2" href="https://discord.gg/4ZH9V2vmgX" target="_blank" rel="noopener"><span class="mono">discord</span><strong>Serwer społeczności</strong><i>→</i></a>
+        <a class="social reveal" style="--c:#9146ff" href="https://www.twitch.tv/krzychuytn" target="_blank" rel="noopener"><span class="mono">twitch</span><strong>Transmisje na żywo</strong><i>→</i></a>
+        <a class="social reveal" style="--c:#ff2a2a" href="https://www.youtube.com/@krzychuInformatykV2" target="_blank" rel="noopener"><span class="mono">youtube</span><strong>Filmy i poradniki</strong><i>→</i></a>
+        <a class="social reveal" style="--c:#8b949e" href="https://github.com/Webdroonix" target="_blank" rel="noopener"><span class="mono">github</span><strong>Kod i projekty</strong><i>→</i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <img src="assets/logo.svg" alt="" width="28" height="28" />
+    <p>© <span id="year">2026</span> Webdroonix · Krzysztof Rusnak<span data-h="footer"></span></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
