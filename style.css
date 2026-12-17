@@ -94,7 +94,6 @@ h1 { font-size: clamp(2.9rem, 7.2vw, 5.6rem); line-height: 0.98; letter-spacing:
 .c3 { bottom: 12%; left: -2%; animation-delay: -3s; }
 .c4 { bottom: 4%; right: 4%; animation-delay: -4.5s; }
 @keyframes float { 50% { transform: translateY(-12px); } }
-.hat { display: none; }
 
 /* pasek z umiejętnościami */
 .marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 1rem 0; margin: 1rem 0 2rem; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
@@ -179,8 +178,6 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.05; letter-spacing: -
 [data-holiday="maj"], [data-holiday="niepodleglosc"] { --hb: linear-gradient(180deg, #fff 50%, #dc143c 50%); }
 [data-holiday="maj"] .banner, [data-holiday="niepodleglosc"] .banner { color: #1a1a1a; text-shadow: 0 0 6px #fff; }
 [data-holiday="zaduszki"] { --hb: linear-gradient(90deg, #3b2f4a, #6b4f2a); }
-[data-holiday="xmas"] .hat { display: block; position: absolute; top: -13%; right: 2%; width: 44%; aspect-ratio: 1; transform: rotate(18deg);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cpath d='M14 78 C30 30 70 6 104 22 C92 34 86 52 92 76Z' fill='%23d4202f'/%3E%3Crect x='6' y='70' width='96' height='22' rx='11' fill='%23fff'/%3E%3Ccircle cx='104' cy='22' r='12' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4)); }
 .h-fx { position: fixed; inset: 0; z-index: 25; pointer-events: none; }
 
 /* --- telefon --- */

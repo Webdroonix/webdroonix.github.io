@@ -129,6 +129,7 @@
     zaduszki: { banner: '🕯️ Wszystkich Świętych i Zaduszki — pamiętamy', tag: 'pamietamy.exe [*]', footer: ' · Pamiętamy [*]', fx: null }
   };
   var h = HOL[id]; if (!h) return;
+  if (id === 'xmas' || id === 'newyear') { var ph = $('#photo'); if (ph) ph.src = 'assets/krzysztof-swieta.jpg'; }
   $('.banner').hidden = false;
   $$('[data-h="banner"]').forEach(function (n) { n.textContent = h.banner; });
   $$('[data-h="tag"]').forEach(function (n) { n.textContent = h.tag; });
